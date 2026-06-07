@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JIOU-LV 極旅 — 輕裝環島體驗週</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+    /* ══════════════════════════════════════════════════════
+       極旅 JIOU-LV — 設計系統
+       主旨：以「極簡」本身作為設計語言
+       色彩：羊皮紙底 × 墨水字 × 海軍藍主調 × 琥珀強調
+       字型：Cormorant Garamond（品牌） + Noto Serif TC（標題）
+             + Noto Sans TC（介面）
+    ══════════════════════════════════════════════════════ */
+    :root {
+        /* ── 基礎底色 ── */
+        --parchment:      #F0EBE0;
+        --paper:          #FDFAF4;
+        --paper-warm:     #F8F4EC;
+        --paper-card:     #FAF7F0;
+
+        /* ── 墨水色階 ── */
+        --ink:            #1A1710;
+        --ink-mid:        #46423A;
+        --ink-dim:        #79756D;
+        --ink-faint:      #ADA89E;
+        --ink-ghost:      #D5CFC5;
+
+        /* ── 主調：海軍藍 ── */
+        --navy:           #1C3A5A;
+        --navy-mid:       #2A5280;
+        --navy-pale:      rgba(28, 58, 90, 0.07);
+        --navy-border:    rgba(28, 58, 90, 0.14);
+        --navy-glow:      rgba(28, 58, 90, 0.22);
+
+        /* ── 強調：琥珀橙 ── */
+        --amber:          #BC7610;
+        --amber-mid:      #D9961F;
+        --amber-pale:     rgba(188, 118, 16, 0.08);
+        --amber-border:   rgba(188, 118, 16, 0.22);
+
+        /* ── 功能色 ── */
+        --sage:           #5A7860;
+        --sage-pale:      rgba(90, 120, 96, 0.1);
+        --danger:         #A32000;
+        --danger-pale:    rgba(163, 32, 0, 0.07);
+        --success:        #3A7845;
+
+        /* ── 邊框/分隔 ── */
+        --border:         rgba(26, 23, 16, 0.09);
+        --border-mid:     rgba(26, 23, 16, 0.15);
+        --border-strong:  rgba(26, 23, 16, 0.24);
+
+        /* ── 元件 ── */
+        --radius:         14px;
+        --radius-sm:      9px;
+        --radius-pill:    999px;
+        --radius-lg:      20px;
+
+        --shadow-sm:      0 1px 10px rgba(26,23,16,0.06);
+        --shadow-md:      0 3px 22px rgba(26,23,16,0.09);
+        --shadow-card:    0 6px 36px rgba(26,23,16,0.11);
+    }
+
+    /* ── 重置 ── */
+    *, *::before, *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        margin: 0; padding: 0;
+        font-family: 'Noto Sans TC', sans-serif;
+        font-weight: 400;
+        color: var(--ink);
+        background: var(--parchment);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        /* 細緻的紙質紋理 */
+        background-image:
+            radial-gradient(ellipse at 20% 40%, rgba(188,118,16,0.04) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 80%, rgba(28,58,90,0.03) 0%, transparent 50%);
+    }
+
+    /* ── App 外殼 ── */
+    .app {
+        width: 100%;
+        max-width: 414px;
+        min-height: 100vh;
+        background: var(--paper);
+        position: relative;
+        padding-bottom: 80px;
+        animation: app-reveal 0.7s ease forwards;
+        box-shadow: 0 0 80px rgba(26,23,16,0.08);
+    }
+
+    @keyframes app-reveal {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════
+       頂部標題列
+    ══════════════════════════════ */
+    .app-header {
+        padding: 20px 22px 15px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        background: var(--paper);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .header-brand { display: flex; flex-direction: column; gap: 2px; }
+
+    .brand-mark {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 0.62rem;
+        font-weight: 400;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--amber);
+    }
+
+    .brand-name {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 1.55rem;
+        font-weight: 300;
+        letter-spacing: 4px;
+        color: var(--ink);
+        line-height: 1;
+    }
+
+    .header-status {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+    }
+
+    .header-day-badge {
+        background: var(--navy);
+        color: rgba(255,255,255,0.9);
+        border-radius: var(--radius-pill);
+        padding: 3px 9px;
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .header-loc {
+        font-size: 0.65rem;
+        color: var(--ink-dim);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .loc-pulse {
+        width: 5px; height: 5px;
+        border-radius: 50%;
+        background: var(--success);
+        animation: pulse-dot 2.2s ease-in-out infinite;
+        flex-shrink: 0;
+    }
+
+    @keyframes pulse-dot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50%       { opacity: 0.45; transform: scale(0.75); }
+    }
+
+    /* ══════════════════════════════
+       底部導航
+    ══════════════════════════════ */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 414px;
+        background: var(--paper);
+        border-top: 1px solid var(--border);
+        display: flex;
+        z-index: 60;
+        padding: 0 4px env(safe-area-inset-bottom, 0);
+    }
+
+    .nav-tab {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 4px 12px;
+        cursor: pointer;
+        gap: 3px;
+        border: none;
+        background: none;
+        font-family: 'Noto Sans TC', sans-serif;
+        position: relative;
+        transition: opacity 0.2s;
+    }
+
+    .nav-tab:active { opacity: 0.55; }
+
+    .nav-tab-icon {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--ink-ghost);
+        line-height: 1;
+        transition: color 0.2s;
+    }
+
+    .nav-tab-label {
+        font-size: 0.58rem;
+        letter-spacing: 0.5px;
+        color: var(--ink-faint);
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    .nav-tab.active .nav-tab-icon { color: var(--navy); }
+    .nav-tab.active .nav-tab-label { color: var(--navy); font-weight: 700; }
+
+    /* 活躍指示點 */
+    .nav-tab.active::after {
+        content: '';
+        position: absolute;
+        bottom: 6px;
+        width: 4px; height: 4px;
+        border-radius: 50%;
+        background: var(--amber);
+    }
+
+    /* ══════════════════════════════
+       View 切換系統
+    ══════════════════════════════ */
+    .view {
+        display: none;
+        padding: 0 20px 28px;
+    }
+
+    .view.active {
+        display: block;
+        animation: view-slide-in 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    @keyframes view-slide-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════
+       共用：標題區塊 / 標籤
+    ══════════════════════════════ */
+    .view-header {
+        padding: 22px 0 16px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 18px;
+    }
+
+    .view-title {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 1.45rem;
+        font-weight: 300;
+        color: var(--ink);
+        letter-spacing: 1px;
+        margin-bottom: 3px;
+    }
+
+    .view-sub {
+        font-size: 0.72rem;
+        color: var(--ink-dim);
+        line-height: 1.55;
+    }
+
+    .section-tag {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin: 20px 0 10px;
+        display: block;
+    }
+
+    /* ══════════════════════════════
+       首頁 VIEW
+    ══════════════════════════════ */
+
+    /* ── 問候區 ── */
+    .home-greeting {
+        padding: 22px 0 18px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .batch-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--navy-pale);
+        border: 1px solid var(--navy-border);
+        border-radius: var(--radius-pill);
+        padding: 3px 11px;
+        font-size: 0.6rem;
+        color: var(--navy-mid);
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .greeting-name {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 2rem;
+        font-weight: 300;
+        line-height: 1.25;
+        color: var(--ink);
+        margin-bottom: 10px;
+    }
+
+    .greeting-name em {
+        font-style: normal;
+        font-weight: 600;
+    }
+
+    .greeting-quote {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.72rem;
+        font-style: italic;
+        color: var(--ink-faint);
+        letter-spacing: 0.3px;
+    }
+
+    /* ── 進度環 + 統計 ── */
+    .progress-band {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* SVG 環形圖 */
+    .ring-wrap {
+        position: relative;
+        flex-shrink: 0;
+        width: 90px; height: 90px;
+    }
+
+    .ring-svg {
+        width: 90px; height: 90px;
+        transform: rotate(-90deg);
+    }
+
+    .ring-bg-c {
+        fill: none;
+        stroke: var(--ink-ghost);
+        stroke-width: 5.5;
+    }
+
+    .ring-fill-c {
+        fill: none;
+        stroke: var(--navy);
+        stroke-width: 5.5;
+        stroke-linecap: round;
+        /* r=37 → circumference = 2π×37 = 232.48 */
+        /* 2/6 progress → dashoffset = 232.48 × (1-2/6) = 154.99 */
+        stroke-dasharray:  232.48;
+        stroke-dashoffset: 154.99;
+        transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ring-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ring-num {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.9rem;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1;
+    }
+
+    .ring-den {
+        font-size: 0.6rem;
+        color: var(--ink-dim);
+        letter-spacing: 0.5px;
+        margin-top: 1px;
+    }
+
+    .ring-info { flex: 1; }
+
+    .ring-label {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.88rem;
+        font-weight: 400;
+        color: var(--ink);
+        margin-bottom: 10px;
+    }
+
+    .stats-mini { display: flex; flex-direction: column; gap: 6px; }
+
+    .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.76rem;
+    }
+
+    .stat-lbl { color: var(--ink-dim); }
+
+    .stat-val {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--ink-mid);
+    }
+
+    .stat-unit {
+        font-family: 'Noto Sans TC', sans-serif;
+        font-size: 0.62rem;
+        color: var(--ink-faint);
+        margin-left: 1px;
+    }
+
+    /* ── 任務卡 ── */
+    .mission-card {
+        background: var(--paper-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .mission-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px 15px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.15s;
+    }
+
+    .mission-row:last-child { border-bottom: none; }
+    .mission-row.done { opacity: 0.45; }
+
+    .m-check {
+        flex-shrink: 0;
+        width: 22px; height: 22px;
+        margin-top: 1px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .m-check.done-c {
+        background: var(--navy);
+        color: white;
+        font-size: 0.65rem;
+    }
+
+    .m-check.active-c {
+        border: 2px solid var(--amber);
+    }
+
+    .m-check-dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        background: var(--amber);
+        animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+
+    .m-check.pending-c {
+        border: 1.5px solid var(--ink-ghost);
+    }
+
+    .m-body { flex: 1; }
+
+    .m-title {
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 2px;
+    }
+
+    .m-meta {
+        font-size: 0.69rem;
+        color: var(--ink-dim);
+    }
+
+    /* ── 資訊條 ── */
+    .info-strip {
+        display: flex;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--paper-card);
+        margin-top: 12px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .info-cell {
+        flex: 1;
+        padding: 11px 13px;
+        border-right: 1px solid var(--border);
+    }
+
+    .info-cell:last-child { border-right: none; }
+
+    .info-cell-lbl {
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 3px;
+    }
+
+    .info-cell-val {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1;
+    }
+
+    .info-cell-unit {
+        font-size: 0.62rem;
+        color: var(--ink-dim);
+        font-family: 'Noto Sans TC', sans-serif;
+        margin-left: 1px;
+    }
+
+    /* ── 操作按鈕 ── */
+    .action-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .action-btn {
+        flex: 1;
+        padding: 13px 10px;
+        border-radius: var(--radius);
+        border: none;
+        font-family: 'Noto Sans TC', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        letter-spacing: 0.3px;
+        transition: transform 0.12s, box-shadow 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .action-btn:active { transform: scale(0.97); }
+
+    .btn-timer {
+        background: var(--navy-pale);
+        border: 1px solid var(--navy-border);
+        color: var(--navy);
+    }
+
+    .btn-sos {
+        background: var(--danger-pale);
+        border: 1px solid rgba(163,32,0,0.16);
+        color: var(--danger);
+    }
+
+    /* ══════════════════════════════
+       通行證 VIEW
+    ══════════════════════════════ */
+
+    /* ── 通行證卡 ── */
+    .pass-card {
+        width: 100%;
+        aspect-ratio: 8.56 / 5.4; /* 標準卡片比例 */
+        background: linear-gradient(140deg, #15293E 0%, #0D1F32 55%, #162A20 100%);
+        border-radius: 14px;
+        padding: 18px 20px;
+        position: relative;
+        overflow: hidden;
+        box-shadow:
+            0 10px 36px rgba(15,25,45,0.38),
+            0 2px 8px rgba(0,0,0,0.25),
+            inset 0 1px 0 rgba(255,255,255,0.06);
+        cursor: default;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                    box-shadow 0.35s ease;
+        margin-bottom: 20px;
+    }
+
+    .pass-card:hover {
+        transform: translateY(-4px) rotateX(3deg);
+        box-shadow:
+            0 18px 52px rgba(15,25,45,0.45),
+            0 4px 14px rgba(0,0,0,0.25),
+            inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+
+    /* 細緻噪點紋理 */
+    .pass-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+        opacity: 0.5;
+        pointer-events: none;
+        border-radius: inherit;
+    }
+
+    /* 右上角微光 */
+    .pass-card::after {
+        content: '';
+        position: absolute;
+        top: -40%;
+        right: -20%;
+        width: 55%;
+        height: 120%;
+        background: radial-gradient(ellipse, rgba(255,255,255,0.04) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .pass-top-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 4px;
+        position: relative; z-index: 1;
+    }
+
+    .pass-brand {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.05rem;
+        font-weight: 400;
+        letter-spacing: 4.5px;
+        color: rgba(255,255,255,0.88);
+    }
+
+    .pass-amber-orb {
+        width: 7px; height: 7px;
+        border-radius: 50%;
+        background: #D9961F;
+        box-shadow: 0 0 10px #D9961F, 0 0 20px rgba(217,150,31,0.3);
+        margin-top: 4px;
+    }
+
+    .pass-tagline {
+        font-size: 0.5rem;
+        letter-spacing: 2.5px;
+        color: rgba(255,255,255,0.28);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        position: relative; z-index: 1;
+    }
+
+    .pass-route {
+        font-family: 'Noto Sans TC', sans-serif;
+        font-size: 0.64rem;
+        color: rgba(255,255,255,0.38);
+        letter-spacing: 0.5px;
+        position: absolute;
+        top: 50%; left: 20px;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .pass-bottom {
+        position: absolute;
+        bottom: 16px;
+        left: 20px; right: 20px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        z-index: 1;
+    }
+
+    .pass-owner-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 0.85rem;
+        font-weight: 300;
+        color: rgba(255,255,255,0.62);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .pass-meta-right { text-align: right; }
+
+    .pass-batch-no {
+        font-size: 0.48rem;
+        letter-spacing: 2.5px;
+        color: rgba(255,255,255,0.28);
+        text-transform: uppercase;
+    }
+
+    .pass-date-str {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 0.82rem;
+        font-weight: 400;
+        color: rgba(255,255,255,0.5);
+        letter-spacing: 1.5px;
+    }
+
+    /* 底部琥珀線 */
+    .pass-amber-line {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 2.5px;
+        background: linear-gradient(90deg,
+            transparent 5%,
+            var(--amber-mid) 30%,
+            #F5C45A 50%,
+            var(--amber-mid) 70%,
+            transparent 95%);
+    }
+
+    /* ── 集章格 ── */
+    .stamp-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 13px;
+    }
+
+    .stamp-count-badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--amber);
+        letter-spacing: 0.5px;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 0.9rem;
+    }
+
+    .stamp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+        margin-bottom: 16px;
+    }
+
+    .stamp-slot {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        padding: 13px 6px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: transform 0.14s, background 0.2s;
+    }
+
+    .stamp-slot:active { transform: scale(0.94); }
+
+    .stamp-slot.locked {
+        background: var(--paper-warm);
+        border: 1px dashed var(--ink-ghost);
+    }
+
+    .stamp-slot.unlocked {
+        background: var(--navy-pale);
+        border: 1px solid var(--navy-border);
+    }
+
+    .stamp-circle {
+        width: 52px; height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.55rem;
+        line-height: 1;
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+    }
+
+    .stamp-slot.locked .stamp-circle {
+        border: 2px dashed var(--ink-ghost);
+        filter: grayscale(1) opacity(0.38);
+    }
+
+    .stamp-slot.unlocked .stamp-circle {
+        background: var(--navy);
+        box-shadow: 0 3px 14px var(--navy-glow);
+    }
+
+    .stamp-name {
+        font-size: 0.62rem;
+        font-weight: 500;
+        text-align: center;
+        color: var(--ink-mid);
+        letter-spacing: 0.3px;
+        line-height: 1.3;
+    }
+
+    .stamp-slot.locked .stamp-name { color: var(--ink-ghost); }
+
+    /* 蓋章動畫 */
+    @keyframes stamp-ink {
+        0%   { transform: scale(0) rotate(-12deg); opacity: 0; }
+        45%  { transform: scale(1.18) rotate(4deg); opacity: 1; }
+        70%  { transform: scale(0.94) rotate(-1deg); }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .stamp-slot.just-stamped .stamp-circle {
+        animation: stamp-ink 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* ── 數位徽章 ── */
+    .badge-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 15px;
+        border: 1px solid var(--border-mid);
+        border-radius: var(--radius);
+        background: var(--paper-card);
+        transition: all 0.4s ease;
+        margin-bottom: 14px;
+    }
+
+    .badge-row.locked { opacity: 0.48; }
+
+    .badge-row.unlocked {
+        opacity: 1;
+        border-color: var(--amber-border);
+        background: var(--amber-pale);
+        box-shadow: 0 3px 16px rgba(188,118,16,0.12);
+    }
+
+    .badge-icon-wrap {
+        width: 46px; height: 46px;
+        border-radius: 50%;
+        background: var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.45rem;
+        flex-shrink: 0;
+    }
+
+    .badge-row.unlocked .badge-icon-wrap {
+        background: var(--amber-pale);
+        border: 1px solid var(--amber-border);
+    }
+
+    .badge-info { flex: 1; }
+
+    .badge-title-text {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 2px;
+    }
+
+    .badge-sub-text {
+        font-size: 0.68rem;
+        color: var(--ink-dim);
+    }
+
+    .badge-lock { margin-left: auto; font-size: 1rem; flex-shrink: 0; }
+
+    /* ── QR 區塊 ── */
+    .qr-block {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 15px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--paper-card);
+    }
+
+    .qr-visual {
+        width: 58px; height: 58px;
+        flex-shrink: 0;
+        border: 1px solid var(--border-mid);
+        border-radius: 7px;
+        padding: 5px;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        grid-template-rows: repeat(7, 1fr);
+        gap: 1.5px;
+    }
+
+    .qr-px { border-radius: 1px; }
+
+    .qr-info { flex: 1; }
+
+    .qr-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 3px;
+    }
+
+    .qr-desc {
+        font-size: 0.68rem;
+        color: var(--ink-dim);
+        line-height: 1.55;
+    }
+
+    /* ══════════════════════════════
+       十件行囊 VIEW
+    ══════════════════════════════ */
+
+    .list-title-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .counter-pill {
+        background: var(--navy);
+        color: rgba(255,255,255,0.92);
+        border-radius: var(--radius-pill);
+        padding: 4px 13px;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: background 0.3s;
+    }
+
+    .counter-pill.complete {
+        background: var(--success);
+    }
+
+    .list-quote {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.77rem;
+        font-style: italic;
+        color: var(--ink-dim);
+        line-height: 1.65;
+        padding: 12px 0 16px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 4px;
+    }
+
+    .item-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        transition: opacity 0.2s;
+    }
+
+    .item-row:last-child { border-bottom: none; }
+
+    .item-num {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 0.88rem;
+        font-weight: 400;
+        color: var(--ink-ghost);
+        width: 22px;
+        flex-shrink: 0;
+        text-align: right;
+    }
+
+    .item-content { flex: 1; }
+
+    .item-name {
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 1px;
+        transition: color 0.2s;
+    }
+
+    .item-desc {
+        font-size: 0.68rem;
+        color: var(--ink-dim);
+    }
+
+    .item-row.checked-row .item-name {
+        text-decoration: line-through;
+        color: var(--ink-faint);
+    }
+
+    .item-cb {
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        border: 1.5px solid var(--ink-ghost);
+        flex-shrink: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        color: transparent;
+        transition: all 0.2s;
+    }
+
+    .item-cb.checked {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: rgba(255,255,255,0.9);
+    }
+
+    .item-input {
+        width: 100%;
+        border: none;
+        border-bottom: 1px dashed var(--ink-ghost);
+        background: transparent;
+        font-family: 'Noto Sans TC', sans-serif;
+        font-size: 0.84rem;
+        color: var(--ink);
+        padding: 2px 0 3px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .item-input:focus { border-bottom-color: var(--amber); }
+
+    .item-input::placeholder {
+        color: var(--ink-ghost);
+        font-style: italic;
+    }
+
+    .minimalism-tip {
+        margin-top: 20px;
+        padding: 15px 16px;
+        background: var(--amber-pale);
+        border: 1px solid var(--amber-border);
+        border-radius: var(--radius);
+    }
+
+    .tip-tag {
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 6px;
+    }
+
+    .tip-body {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.78rem;
+        color: var(--ink-mid);
+        line-height: 1.75;
+    }
+
+    /* ══════════════════════════════
+       旅記 VIEW
+    ══════════════════════════════ */
+    .day-card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--paper-card);
+        margin-bottom: 13px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .day-card-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 15px 11px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .day-badge {
+        background: var(--navy);
+        color: rgba(255,255,255,0.9);
+        border-radius: var(--radius-pill);
+        padding: 2px 10px;
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+    }
+
+    .day-card.day-done .day-badge { background: var(--ink-ghost); color: var(--ink-faint); }
+    .day-card.day-locked .day-badge { background: var(--paper-warm); color: var(--ink-ghost); }
+
+    .day-card-title {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.92rem;
+        font-weight: 400;
+        color: var(--ink);
+    }
+
+    .day-card-meta {
+        margin-left: auto;
+        font-size: 0.65rem;
+        color: var(--ink-dim);
+        flex-shrink: 0;
+    }
+
+    .day-entry {
+        padding: 13px 15px;
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.8rem;
+        color: var(--ink-mid);
+        line-height: 1.9;
+    }
+
+    .day-entry-area {
+        display: block;
+        width: 100%;
+        padding: 13px 15px;
+        min-height: 86px;
+        background: transparent;
+        border: none;
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.8rem;
+        color: var(--ink);
+        line-height: 1.9;
+        resize: none;
+        outline: none;
+    }
+
+    .day-entry-area::placeholder {
+        color: var(--ink-ghost);
+        font-style: italic;
+    }
+
+    .day-locked-body {
+        padding: 22px 15px;
+        text-align: center;
+    }
+
+    .day-locked-icon {
+        font-size: 1.6rem;
+        margin-bottom: 7px;
+        opacity: 0.35;
+    }
+
+    .day-locked-msg {
+        font-size: 0.72rem;
+        color: var(--ink-faint);
+    }
+
+    /* ── 故事書生成 ── */
+    .story-section {
+        margin-top: 6px;
+    }
+
+    .generate-btn {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        background: var(--navy);
+        color: rgba(255,255,255,0.92);
+        border: none;
+        border-radius: var(--radius);
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.95rem;
+        font-weight: 400;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: transform 0.12s, box-shadow 0.2s;
+        box-shadow: 0 4px 22px rgba(28,58,90,0.28);
+    }
+
+    .generate-btn:active { transform: scale(0.98); }
+
+    .generate-note {
+        text-align: center;
+        font-size: 0.65rem;
+        color: var(--ink-faint);
+        margin-top: 8px;
+        line-height: 1.5;
+    }
+
+    /* ══════════════════════════════
+       Modal 底抽屜系統
+    ══════════════════════════════ */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 12, 8, 0.65);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 200;
+        justify-content: center;
+        align-items: flex-end;
+    }
+
+    .modal-overlay.open {
+        display: flex;
+        animation: overlay-fade-in 0.28s ease;
+    }
+
+    @keyframes overlay-fade-in {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
+    .modal-sheet {
+        width: 100%;
+        max-width: 414px;
+        background: var(--paper);
+        border-radius: 22px 22px 0 0;
+        padding: 16px 22px 36px;
+        animation: sheet-rise 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes sheet-rise {
+        from { transform: translateY(100%); }
+        to   { transform: translateY(0); }
+    }
+
+    .modal-handle {
+        width: 38px; height: 4px;
+        background: var(--ink-ghost);
+        border-radius: var(--radius-pill);
+        margin: 0 auto 18px;
+    }
+
+    .modal-title {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 1.2rem;
+        font-weight: 400;
+        color: var(--ink);
+        margin-bottom: 5px;
+        letter-spacing: 0.5px;
+    }
+
+    .modal-desc {
+        font-size: 0.75rem;
+        color: var(--ink-dim);
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .modal-btn-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .m-btn {
+        flex: 1;
+        padding: 13px;
+        border-radius: var(--radius);
+        font-family: 'Noto Sans TC', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        transition: transform 0.12s;
+    }
+
+    .m-btn:active { transform: scale(0.97); }
+    .m-btn-primary { background: var(--navy); color: rgba(255,255,255,0.92); }
+    .m-btn-ghost   { background: var(--border); color: var(--ink-mid); }
+    .m-btn-danger  { background: var(--danger-pale); border: 1px solid rgba(163,32,0,0.16); color: var(--danger); }
+
+    /* ── SOS 聯絡人 ── */
+    .sos-contacts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+
+    .sos-contact {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 13px;
+        background: var(--paper-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        text-decoration: none;
+        transition: background 0.15s, border-color 0.15s;
+    }
+
+    .sos-contact:active {
+        background: var(--border);
+    }
+
+    .sos-icon {
+        width: 38px; height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .sos-icon.em { background: rgba(163,32,0,0.08); }
+    .sos-icon.am { background: var(--amber-pale); }
+
+    .sos-cn { font-weight: 700; font-size: 0.84rem; color: var(--ink); margin-bottom: 1px; }
+    .sos-cs { font-size: 0.68rem; color: var(--ink-dim); }
+
+    .sos-num {
+        margin-left: auto;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--danger);
+    }
+
+    /* ── SOS 演示模式 Banner ── */
+    .demo-banner {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--amber-pale);
+        border: 1px solid var(--amber-border);
+        border-radius: var(--radius-sm);
+        padding: 9px 12px;
+        margin-bottom: 14px;
+        font-size: 0.67rem;
+        color: var(--amber);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .demo-banner-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--amber);
+        flex-shrink: 0;
+        /* 閃爍，提醒使用者這是演示 */
+        animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+
+    /* SOS 聯絡按鈕（演示版，使用 div 取代 a[href=tel:]） */
+    .sos-contact-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 13px;
+        background: var(--paper-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, transform 0.12s;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .sos-contact-btn:hover  { background: var(--navy-pale); border-color: var(--navy-border); }
+    .sos-contact-btn:active { background: var(--border); transform: scale(0.98); }
+
+    /* SOS 按鈕上的 DEMO 小標籤 */
+    .sos-demo-chip {
+        font-size: 0.5rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        background: rgba(163,32,0,0.12);
+        border: 1px solid rgba(163,32,0,0.2);
+        color: var(--danger);
+        border-radius: var(--radius-pill);
+        padding: 1px 6px;
+        margin-left: 5px;
+        vertical-align: middle;
+    }
+
+    /* ══════════════════════════════
+       模擬通話畫面 Modal
+    ══════════════════════════════ */
+    .call-sim-sheet {
+        width: 100%;
+        max-width: 414px;
+        /* 深色背景：模擬手機通話介面 */
+        background: linear-gradient(175deg, #0E1D2E 0%, #080F18 100%);
+        border-radius: 22px 22px 0 0;
+        padding: 22px 22px 44px;
+        position: relative;
+        overflow: hidden;
+        animation: sheet-rise 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 背景光暈（增加通話畫面的景深感） */
+    .call-sim-sheet::before {
+        content: '';
+        position: absolute;
+        top: -50%; left: 50%;
+        transform: translateX(-50%);
+        width: 70%; height: 90%;
+        background: radial-gradient(ellipse, rgba(28,58,90,0.35) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    /* 頂部演示標籤 */
+    .call-demo-badge-wrap { text-align: center; margin-bottom: 20px; position: relative; z-index: 1; }
+
+    .call-demo-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(188,118,16,0.15);
+        border: 1px solid rgba(188,118,16,0.28);
+        border-radius: var(--radius-pill);
+        padding: 4px 12px;
+        font-size: 0.58rem;
+        color: var(--amber-mid);
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    /* 脈衝環動畫群組 */
+    .call-ring-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        width: 110px; height: 110px;
+        margin: 0 auto 22px;
+    }
+
+    .call-ring-pulse {
+        position: absolute;
+        width: 72px; height: 72px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255,255,255,0.12);
+        animation: call-ring-expand 2.2s ease-out infinite;
+    }
+
+    /* 三個環錯開延遲，形成向外擴散效果 */
+    .call-ring-pulse:nth-child(2) { animation-delay: 0.7s; }
+    .call-ring-pulse:nth-child(3) { animation-delay: 1.4s; }
+
+    @keyframes call-ring-expand {
+        0%   { transform: scale(1);   opacity: 0.65; }
+        100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    /* 中央圖示圓圈 */
+    .call-icon-circle {
+        width: 72px; height: 72px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.07);
+        border: 1.5px solid rgba(255,255,255,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* 服務名稱 / 號碼 / 狀態 */
+    .call-service-name {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 1.35rem;
+        font-weight: 300;
+        color: rgba(255,255,255,0.88);
+        text-align: center;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+        position: relative; z-index: 1;
+    }
+
+    .call-number-display {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.9rem;
+        font-weight: 400;
+        color: rgba(255,255,255,0.4);
+        text-align: center;
+        letter-spacing: 4px;
+        margin-bottom: 10px;
+        position: relative; z-index: 1;
+    }
+
+    .call-status-text {
+        text-align: center;
+        font-size: 0.74rem;
+        color: rgba(255,255,255,0.38);
+        letter-spacing: 1.2px;
+        margin-bottom: 30px;
+        min-height: 18px;
+        transition: color 0.5s ease;
+        position: relative; z-index: 1;
+    }
+
+    /* 接通後文字變綠 */
+    .call-status-text.connected { color: rgba(100, 220, 140, 0.82); }
+
+    /* 掛斷按鈕 */
+    .call-hangup-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        margin: 0 auto;
+        width: fit-content;
+        cursor: pointer;
+        position: relative; z-index: 1;
+    }
+
+    .call-hangup-circle {
+        width: 60px; height: 60px;
+        border-radius: 50%;
+        background: rgba(163,32,0,0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        transition: transform 0.12s, background 0.2s;
+        box-shadow: 0 4px 22px rgba(163,32,0,0.45);
+    }
+
+    .call-hangup-circle:active { transform: scale(0.9); }
+
+    .call-hangup-lbl {
+        font-size: 0.62rem;
+        color: rgba(255,255,255,0.36);
+        letter-spacing: 1px;
+        font-weight: 500;
+    }
+
+    /* 底部提示文字 */
+    .call-bottom-note {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 0.6rem;
+        color: rgba(255,255,255,0.2);
+        line-height: 1.7;
+        letter-spacing: 0.3px;
+        position: relative; z-index: 1;
+    }
+
+    /* ── 靜觀計時器 ── */
+    .timer-ring-wrap {
+        display: flex;
+        justify-content: center;
+        margin: 14px 0 12px;
+        position: relative;
+    }
+
+    .timer-svg {
+        width: 155px; height: 155px;
+        transform: rotate(-90deg);
+    }
+
+    .t-ring-bg {
+        fill: none;
+        stroke: var(--ink-ghost);
+        stroke-width: 7;
+    }
+
+    /* r=68 → circumference = 2π×68 = 427.26 */
+    .t-ring-fill {
+        fill: none;
+        stroke: var(--navy);
+        stroke-width: 7;
+        stroke-linecap: round;
+        stroke-dasharray: 427.26;
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 1s linear;
+    }
+
+    .timer-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .timer-time {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.85rem;
+        font-weight: 400;
+        color: var(--ink);
+        line-height: 1;
+        letter-spacing: 1px;
+    }
+
+    .timer-lbl {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-top: 3px;
+    }
+
+    .timer-zen {
+        text-align: center;
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.8rem;
+        color: var(--ink-dim);
+        font-style: italic;
+        line-height: 1.65;
+        margin-bottom: 16px;
+    }
+
+    .timer-btns {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .t-btn {
+        padding: 11px 28px;
+        border-radius: var(--radius-pill);
+        border: none;
+        font-family: 'Noto Sans TC', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.12s;
+    }
+
+    .t-btn:active { transform: scale(0.96); }
+    .t-btn-start  { background: var(--navy); color: rgba(255,255,255,0.92); }
+    .t-btn-leave  { background: var(--border); color: var(--ink-mid); }
+
+    /* ── 蓋章確認 ── */
+    .stamp-confirm-box {
+        background: var(--paper-warm);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 13px 14px;
+        margin-bottom: 16px;
+    }
+
+    .stamp-confirm-loc {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 1.05rem;
+        font-weight: 400;
+        color: var(--ink);
+        margin-bottom: 4px;
+    }
+
+    .stamp-confirm-desc {
+        font-size: 0.72rem;
+        color: var(--ink-dim);
+        line-height: 1.55;
+    }
+
+    /* ── 故事書 ── */
+    .story-book-card {
+        background: var(--paper-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        margin-bottom: 14px;
+    }
+
+    .story-book-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.3rem;
+        font-weight: 400;
+        letter-spacing: 2px;
+        color: var(--ink);
+        text-align: center;
+        margin-bottom: 14px;
+    }
+
+    .story-divider {
+        height: 1px;
+        background: var(--border-mid);
+        margin: 12px 0;
+    }
+
+    .story-body {
+        font-family: 'Noto Serif TC', serif;
+        font-size: 0.8rem;
+        color: var(--ink-mid);
+        line-height: 1.95;
+    }
+
+    .story-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+        font-size: 0.63rem;
+        color: var(--ink-ghost);
+        font-family: 'Cormorant Garamond', serif;
+        letter-spacing: 0.5px;
+    }
+
+    /* ══════════════════════════════
+       Toast 通知
+    ══════════════════════════════ */
+    .toast {
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%) translateY(18px);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 9px 20px;
+        border-radius: var(--radius-pill);
+        font-size: 0.76rem;
+        font-weight: 500;
+        opacity: 0;
+        transition: opacity 0.22s, transform 0.22s;
+        pointer-events: none;
+        z-index: 300;
+        white-space: nowrap;
+        letter-spacing: 0.2px;
+        box-shadow: 0 4px 18px rgba(26,23,16,0.22);
+    }
+
+    .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    /* ══════════════════════════════
+       無障礙 / 減動
+    ══════════════════════════════ */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+    </style>
+</head>
+<body>
+<div class="app">
+
+    <!-- ════════ 頂部標題列 ════════ -->
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="brand-mark">JIOU-LV</div>
+            <div class="brand-name">極　旅</div>
+        </div>
+        <div class="header-status">
+            <div class="header-day-badge">DAY 2 · 旅途中</div>
+            <div class="header-loc">
+                <div class="loc-pulse"></div>
+                池上縱谷附近
+            </div>
+        </div>
+    </header>
+
+    <!-- ════════ VIEW 1：首頁 ════════ -->
+    <div class="view active" id="view-home">
+
+        <!-- 問候區 -->
+        <section class="home-greeting">
+            <div class="batch-chip">BATCH 01 · 極旅體驗週</div>
+            <div class="greeting-name">楊明杰的<br><em>極旅</em></div>
+            <div class="greeting-quote">少帶一件，感受更多。</div>
+        </section>
+
+        <!-- 進度環 + 統計 -->
+        <div class="progress-band">
+            <!-- SVG 環形進度（r=37，周長 232.48） -->
+            <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="ring-bg-c"   cx="45" cy="45" r="37"/>
+                    <circle class="ring-fill-c" cx="45" cy="45" r="37" id="home-ring"/>
+                </svg>
+                <div class="ring-center">
+                    <div class="ring-num" id="home-stamp-count">2</div>
+                    <div class="ring-den">/ 6 章</div>
+                </div>
+            </div>
+            <!-- 右側統計 -->
+            <div class="ring-info">
+                <div class="ring-label">通行證進度</div>
+                <div class="stats-mini">
+                    <div class="stat-row">
+                        <span class="stat-lbl">累計里程</span>
+                        <span><span class="stat-val">248</span><span class="stat-unit">km</span></span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-lbl">今日騎乘</span>
+                        <span><span class="stat-val">82</span><span class="stat-unit">km</span></span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-lbl">下站加油</span>
+                        <span><span class="stat-val">36</span><span class="stat-unit">km</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 今日任務 -->
+        <span class="section-tag">今日任務</span>
+        <div class="mission-card">
+            <!-- 任務 1：已完成 -->
+            <div class="mission-row done">
+                <div class="m-check done-c">✓</div>
+                <div class="m-body">
+                    <div class="m-title">新蘭燈塔 15 分鐘靜觀</div>
+                    <div class="m-meta">數位排毒 · 09:45 完成</div>
+                </div>
+            </div>
+            <!-- 任務 2：進行中 -->
+            <div class="mission-row">
+                <div class="m-check active-c"><div class="m-check-dot"></div></div>
+                <div class="m-body">
+                    <div class="m-title">池上手寫明信片</div>
+                    <div class="m-meta">寫給三個月後的自己</div>
+                </div>
+            </div>
+            <!-- 任務 3：待完成 -->
+            <div class="mission-row">
+                <div class="m-check pending-c"></div>
+                <div class="m-body">
+                    <div class="m-title">花蓮濕地故事書撰寫</div>
+                    <div class="m-meta">今日下午 · 旅程終章</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 即時資訊條 -->
+        <div class="info-strip">
+            <div class="info-cell">
+                <div class="info-cell-lbl">加油站</div>
+                <div class="info-cell-val">36<span class="info-cell-unit"> km</span></div>
+            </div>
+            <div class="info-cell">
+                <div class="info-cell-lbl">天氣</div>
+                <div class="info-cell-val" style="font-size:1rem">多雲</div>
+            </div>
+            <div class="info-cell">
+                <div class="info-cell-lbl">氣溫</div>
+                <div class="info-cell-val">28<span class="info-cell-unit">°C</span></div>
+            </div>
+        </div>
+
+        <!-- 操作按鈕 -->
+        <div class="action-row">
+            <button class="action-btn btn-timer" onclick="openModal('modal-timer')">⏱ 靜觀計時</button>
+            <button class="action-btn btn-sos"   onclick="openModal('modal-sos')">SOS 緊急求援 <span class="sos-demo-chip">DEMO</span></button>
+        </div>
+    </div><!-- /view-home -->
+
+    <!-- ════════ VIEW 2：通行證 ════════ -->
+    <div class="view" id="view-pass">
+        <div class="view-header">
+            <div class="view-title">通行證</div>
+            <div class="view-sub">集章完成，解鎖極旅騎士數位徽章</div>
+        </div>
+
+        <!-- 實體卡模擬 -->
+        <div class="pass-card">
+            <div class="pass-top-row">
+                <div class="pass-brand">JIOU-LV &nbsp; 極 旅</div>
+                <div class="pass-amber-orb"></div>
+            </div>
+            <div class="pass-tagline">Minimalist Circumnavigation · 輕裝環島體驗週</div>
+            <div class="pass-route">彰化 ··· 壽卡 ··· 臺東 ··· 新蘭 ··· 池上 ··· 花蓮</div>
+            <div class="pass-bottom">
+                <div class="pass-owner-name">楊明杰 · YANG MING-JIE</div>
+                <div class="pass-meta-right">
+                    <div class="pass-batch-no">BATCH 01</div>
+                    <div class="pass-date-str">2025.06</div>
+                </div>
+            </div>
+            <div class="pass-amber-line"></div>
+        </div>
+
+        <!-- 集章格 -->
+        <div class="stamp-header-row">
+            <span class="section-tag" style="margin:0">任務集章</span>
+            <div class="stamp-count-badge" id="stamp-count-badge">2 / 6 完成</div>
+        </div>
+        <!-- 由 JS 生成 -->
+        <div class="stamp-grid" id="stamp-grid"></div>
+
+        <!-- 數位徽章 -->
+        <div class="badge-row locked" id="badge-row">
+            <div class="badge-icon-wrap">🏆</div>
+            <div class="badge-info">
+                <div class="badge-title-text">極旅騎士徽章</div>
+                <div class="badge-sub-text">集齊全部 6 章後解鎖</div>
+            </div>
+            <div class="badge-lock" id="badge-lock">🔒</div>
+        </div>
+
+        <!-- QR -->
+        <div class="qr-block">
+            <div class="qr-visual" id="qr-visual"></div>
+            <div class="qr-info">
+                <div class="qr-title">個人旅程頁面</div>
+                <div class="qr-desc">掃描後進入故事書<br>分享數位徽章至 IG / FB</div>
+            </div>
+        </div>
+    </div><!-- /view-pass -->
+
+    <!-- ════════ VIEW 3：十件清單 ════════ -->
+    <div class="view" id="view-list">
+        <div class="view-header" style="padding-bottom:0">
+            <div class="list-title-row">
+                <div class="view-title">十件行囊</div>
+                <div class="counter-pill" id="counter-pill">7 / 10</div>
+            </div>
+            <div class="list-quote">
+                去除任何「可能用到」的東西——那是焦慮，不是必需。<br>少帶一件，就多一份自由。
+            </div>
+        </div>
+
+        <!-- 由 JS 生成 -->
+        <div id="item-list-wrap"></div>
+
+        <div class="minimalism-tip">
+            <div class="tip-tag">極簡原則</div>
+            <div class="tip-body">「質」勝於「量」。旅途所需的往往比我們想像的少得多——而每一件帶走的東西，都是對信任自己的練習。</div>
+        </div>
+    </div><!-- /view-list -->
+
+    <!-- ════════ VIEW 4：旅記 ════════ -->
+    <div class="view" id="view-journey">
+        <div class="view-header">
+            <div class="view-title">旅途記憶</div>
+            <div class="view-sub">用最少的文字，記住最重要的感受。</div>
+        </div>
+
+        <!-- Day 1：已完成 -->
+        <div class="day-card day-done">
+            <div class="day-card-header">
+                <div class="day-badge">DAY 1</div>
+                <div class="day-card-title">彰化出發</div>
+                <div class="day-card-meta">168 km</div>
+            </div>
+            <div class="day-entry">行李終於輕了。踩上踏板的那一刻，感覺比前幾次都要自由——也許是因為少了那個從沒打開的包包。壽卡的風很涼，我在山頂放下了某些東西。</div>
+        </div>
+
+        <!-- Day 2：進行中 -->
+        <div class="day-card">
+            <div class="day-card-header">
+                <div class="day-badge">DAY 2</div>
+                <div class="day-card-title">靜觀新蘭</div>
+                <div class="day-card-meta">進行中</div>
+            </div>
+            <textarea class="day-entry-area" id="day2-textarea"
+                placeholder="今天看見什麼、感受到什麼？一兩行就夠了——"></textarea>
+        </div>
+
+        <!-- Day 3：鎖定 -->
+        <div class="day-card day-locked">
+            <div class="day-card-header">
+                <div class="day-badge">DAY 3</div>
+                <div class="day-card-title">終章待寫</div>
+            </div>
+            <div class="day-locked-body">
+                <div class="day-locked-icon">✦</div>
+                <div class="day-locked-msg">完成花蓮濕地任務後解鎖</div>
+            </div>
+        </div>
+
+        <!-- 故事書生成 -->
+        <div class="story-section">
+            <button class="generate-btn" onclick="generateStory()">生成我的極旅故事書</button>
+            <div class="generate-note">12 張照片 · GPS 軌跡 · 旅途日記 · 成就徽章</div>
+        </div>
+    </div><!-- /view-journey -->
+
+</div><!-- /.app -->
+
+<!-- ════════ 底部導航 ════════ -->
+<nav class="bottom-nav">
+    <button class="nav-tab active" onclick="switchTab('home', this)" id="tab-home">
+        <div class="nav-tab-icon">○</div>
+        <div class="nav-tab-label">首頁</div>
+    </button>
+    <button class="nav-tab" onclick="switchTab('pass', this)" id="tab-pass">
+        <div class="nav-tab-icon">◈</div>
+        <div class="nav-tab-label">通行證</div>
+    </button>
+    <button class="nav-tab" onclick="switchTab('list', this)" id="tab-list">
+        <div class="nav-tab-icon">≡</div>
+        <div class="nav-tab-label">十件</div>
+    </button>
+    <button class="nav-tab" onclick="switchTab('journey', this)" id="tab-journey">
+        <div class="nav-tab-icon">✦</div>
+        <div class="nav-tab-label">旅記</div>
+    </button>
+</nav>
+
+<!-- ════════════ MODAL：SOS 緊急求援（演示模式） ════════════ -->
+<div class="modal-overlay" id="modal-sos">
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+
+        <!-- 演示模式警示 Banner -->
+        <div class="demo-banner">
+            <div class="demo-banner-dot"></div>
+            DEMO · 演示模式 — 點擊將播放模擬通話，不會撥出真實電話
+        </div>
+
+        <div class="modal-title">緊急求援</div>
+        <div class="modal-desc">實際部署時，點擊即可直撥緊急服務。以下為展示用模擬畫面。</div>
+
+        <div class="sos-contacts">
+            <!-- 使用 div + onclick 取代 a[href=tel:]，杜絕真實撥號 -->
+            <div class="sos-contact-btn" onclick="simulateCall('110','警察局','🚔')">
+                <div class="sos-icon em">🚔</div>
+                <div>
+                    <div class="sos-cn">警察局</div>
+                    <div class="sos-cs">事故、失竊、緊急事件</div>
+                </div>
+                <div class="sos-num">110</div>
+            </div>
+            <div class="sos-contact-btn" onclick="simulateCall('119','消防救護','🚑')">
+                <div class="sos-icon em">🚑</div>
+                <div>
+                    <div class="sos-cn">消防救護</div>
+                    <div class="sos-cs">受傷、意外、急救</div>
+                </div>
+                <div class="sos-num">119</div>
+            </div>
+            <div class="sos-contact-btn" onclick="simulateCall('1968','道路救援','🛵')">
+                <div class="sos-icon am">🛵</div>
+                <div>
+                    <div class="sos-cn">道路救援</div>
+                    <div class="sos-cs">機車拋錨、道路事故</div>
+                </div>
+                <div class="sos-num">1968</div>
+            </div>
+        </div>
+
+        <button class="m-btn m-btn-ghost" style="width:100%"
+                onclick="closeModal('modal-sos')">關閉</button>
+    </div>
+</div>
+
+<!-- ════════════ MODAL：模擬通話畫面（演示專用） ════════════ -->
+<div class="modal-overlay" id="modal-call-sim">
+    <div class="call-sim-sheet">
+
+        <!-- 頂部演示標籤 -->
+        <div class="call-demo-badge-wrap">
+            <span class="call-demo-badge">⚠ DEMO · 演示模式</span>
+        </div>
+
+        <!-- 脈衝環 + 服務圖示 -->
+        <div class="call-ring-wrap">
+            <div class="call-ring-pulse"></div>
+            <div class="call-ring-pulse"></div>
+            <div class="call-ring-pulse"></div>
+            <div class="call-icon-circle" id="call-sim-icon-wrap">🚔</div>
+        </div>
+
+        <!-- 服務名稱 -->
+        <div class="call-service-name" id="call-sim-name">警察局</div>
+
+        <!-- 號碼顯示 -->
+        <div class="call-number-display" id="call-sim-number">110</div>
+
+        <!-- 通話狀態（撥打中… → 接通） -->
+        <div class="call-status-text" id="call-sim-status">撥打中…</div>
+
+        <!-- 掛斷按鈕 -->
+        <div class="call-hangup-btn" onclick="hangupCall()">
+            <div class="call-hangup-circle">📵</div>
+            <div class="call-hangup-lbl">掛斷</div>
+        </div>
+
+        <!-- 底部說明文字 -->
+        <div class="call-bottom-note">
+            此為展示畫面，不會撥出真實電話<br>
+            實際部署時將直接接通緊急服務人員
+        </div>
+    </div>
+</div>
+
+<!-- ════════════ MODAL：靜觀計時器 ════════════ -->
+<div class="modal-overlay" id="modal-timer">
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title" style="text-align:center">靜觀計時</div>
+
+        <!-- 環形倒計時（r=68，周長 427.26） -->
+        <div class="timer-ring-wrap">
+            <svg class="timer-svg" viewBox="0 0 155 155" xmlns="http://www.w3.org/2000/svg">
+                <circle class="t-ring-bg"   cx="77.5" cy="77.5" r="68"/>
+                <circle class="t-ring-fill" cx="77.5" cy="77.5" r="68" id="timer-ring-fill"/>
+            </svg>
+            <div class="timer-center">
+                <div class="timer-time" id="timer-display">15:00</div>
+                <div class="timer-lbl">分鐘靜觀</div>
+            </div>
+        </div>
+
+        <div class="timer-zen">
+            將手機螢幕面朝下，閉上眼睛。<br>
+            感受當下的風、聲音與呼吸。
+        </div>
+        <div class="timer-btns">
+            <button class="t-btn t-btn-start" id="timer-toggle-btn" onclick="toggleTimer()">開始靜觀</button>
+            <button class="t-btn t-btn-leave" onclick="leaveTimer()">離開</button>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════ MODAL：蓋章確認 ════════════ -->
+<div class="modal-overlay" id="modal-stamp">
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title" id="stamp-modal-title">確認抵達？</div>
+        <div class="modal-desc">確認蓋章後無法取消，請確認你已親身抵達此地點。</div>
+        <div class="stamp-confirm-box">
+            <div class="stamp-confirm-loc" id="stamp-confirm-loc">——</div>
+            <div class="stamp-confirm-desc" id="stamp-confirm-desc">——</div>
+        </div>
+        <div class="modal-btn-row">
+            <button class="m-btn m-btn-ghost"   onclick="closeModal('modal-stamp')">取消</button>
+            <button class="m-btn m-btn-primary"  onclick="confirmStamp()">確認蓋章</button>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════ MODAL：故事書 ════════════ -->
+<div class="modal-overlay" id="modal-story">
+    <div class="modal-sheet" style="max-height:80vh;overflow-y:auto">
+        <div class="modal-handle"></div>
+        <div class="story-book-card">
+            <div class="story-book-title">極旅故事書 · 楊明杰</div>
+            <div class="story-divider"></div>
+            <div class="story-body" id="story-body-text">——</div>
+            <div class="story-divider"></div>
+            <div class="story-footer">
+                <span>BATCH 01 · 2025.06</span>
+                <span id="story-footer-meta">248 km · 2/6 章</span>
+            </div>
+        </div>
+        <div class="modal-btn-row">
+            <button class="m-btn m-btn-ghost"   onclick="closeModal('modal-story')">關閉</button>
+            <button class="m-btn m-btn-primary"  onclick="shareStory()">分享到 IG</button>
+        </div>
+    </div>
+</div>
+
+<!-- ════════ Toast ════════ -->
+<div class="toast" id="app-toast"></div>
+
+<!-- ════════════════════════════════════════════════════
+     極旅 主程式
+════════════════════════════════════════════════════ -->
+<script>
+/* ── 印章資料 ── */
+const STAMPS = [
+    {
+        name: '壽卡到達',
+        icon: '⛰️',
+        loc: '壽卡隘口（台26線）',
+        desc: '完成南台灣最高攀越，象徵告別舒適圈的第一步。',
+        unlocked: true
+    },
+    {
+        name: '新蘭燈塔',
+        icon: '🏮',
+        loc: '新蘭燈塔（台26線東段）',
+        desc: '完成 15 分鐘無手機靜觀，感受板塊前緣的靜謐。',
+        unlocked: true
+    },
+    {
+        name: '板塊交界',
+        icon: '⚡',
+        loc: '新蘭—花蓮板塊交界地帶',
+        desc: '踩在歐亞與菲律賓兩塊板塊之間，感受大地的尺度。',
+        unlocked: false
+    },
+    {
+        name: '花蓮濕地',
+        icon: '🌿',
+        loc: '花蓮七星潭濕地公園',
+        desc: '旅程靜思與故事書撰寫，成就徽章即將頒發。',
+        unlocked: false
+    },
+    {
+        name: '里程達標',
+        icon: '🛵',
+        loc: '累計里程 300 km 達標',
+        desc: '每一公里都是輕裝的見證，堅持到底的榮耀。',
+        unlocked: false
+    },
+    {
+        name: '極旅完成',
+        icon: '✦',
+        loc: '終點 · 歸途',
+        desc: '完成三天兩夜極簡環島，正式成為極旅騎士。',
+        unlocked: false
+    }
+];
+
+let pendingStampIdx = null; // 等待確認的印章索引
+
+/* ── 十件清單資料 ── */
+const ITEMS = [
+    { name: '證件 & 現金',    desc: '身分證、健保卡、備用現金',    checked: true,  fixed: true  },
+    { name: '手機 & 充電線',  desc: '行動電源視情況（非必需）',    checked: true,  fixed: true  },
+    { name: '基礎藥品',       desc: '止痛藥、防蚊液、OK 繃',      checked: true,  fixed: true  },
+    { name: '換洗衣物 ×2',    desc: '快乾材質優先，勿過量',        checked: true,  fixed: true  },
+    { name: '輕便雨衣',       desc: '一件式，收納不佔空間',        checked: true,  fixed: true  },
+    { name: '旅遊保險文件',   desc: '印出或螢幕截圖備存',          checked: true,  fixed: true  },
+    { name: '緊急聯絡清單',   desc: '紙本備份，無訊號時使用',      checked: true,  fixed: true  },
+    { name: '',               desc: '',                            checked: false, fixed: false },
+    { name: '',               desc: '',                            checked: false, fixed: false },
+    { name: '',               desc: '',                            checked: false, fixed: false }
+];
+
+/* ── 計時器狀態 ── */
+const TIMER_TOTAL = 900;      // 15 分鐘 = 900 秒
+const TIMER_CIRC  = 427.26;   // 2π × 68
+let timerSec     = TIMER_TOTAL;
+let timerRunning = false;
+let timerInterval = null;
+
+/* ════════════════════════
+   Tab 切換
+════════════════════════ */
+function switchTab(id, el) {
+    // 切換 view
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    // 切換 tab
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    // 捲回頂部
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ════════════════════════
+   Modal 系統
+════════════════════════ */
+function openModal(id) {
+    document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+}
+
+// 點擊遮罩關閉 Modal
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+        if (e.target === this) closeModal(this.id);
+    });
+});
+
+/* ════════════════════════
+   Toast 通知
+════════════════════════ */
+let toastTimer = null;
+
+function showToast(msg) {
+    const toast = document.getElementById('app-toast');
+    clearTimeout(toastTimer);
+    toast.classList.remove('show');
+    // 讓瀏覽器重算後再加 class，確保 transition 觸發
+    requestAnimationFrame(() => {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    });
+}
+
+/* ════════════════════════
+   印章系統
+════════════════════════ */
+function renderStamps() {
+    const grid = document.getElementById('stamp-grid');
+    grid.innerHTML = '';
+
+    STAMPS.forEach((stamp, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'stamp-slot ' + (stamp.unlocked ? 'unlocked' : 'locked');
+        slot.id = 'stamp-' + idx;
+        slot.innerHTML = `
+            <div class="stamp-circle">
+                <span>${stamp.icon}</span>
+            </div>
+            <div class="stamp-name">${stamp.name}</div>
+        `;
+
+        if (stamp.unlocked) {
+            // 已解鎖：點擊顯示地點資訊
+            slot.addEventListener('click', () =>
+                showToast('✓ ' + stamp.name + ' — 已蓋章')
+            );
+        } else {
+            // 未解鎖：打開確認 Modal
+            slot.addEventListener('click', () => openStampConfirm(idx));
+        }
+
+        grid.appendChild(slot);
+    });
+
+    updateStampUI();
+}
+
+function openStampConfirm(idx) {
+    pendingStampIdx = idx;
+    const s = STAMPS[idx];
+    document.getElementById('stamp-modal-title').textContent  = '抵達 ' + s.name + '？';
+    document.getElementById('stamp-confirm-loc').textContent  = s.loc;
+    document.getElementById('stamp-confirm-desc').textContent = s.desc;
+    openModal('modal-stamp');
+}
+
+function confirmStamp() {
+    if (pendingStampIdx === null) return;
+
+    const idx = pendingStampIdx;
+    STAMPS[idx].unlocked = true;
+    pendingStampIdx = null;
+    closeModal('modal-stamp');
+
+    // 重繪並播放蓋章動畫
+    renderStamps();
+    const slot = document.getElementById('stamp-' + idx);
+    if (slot) {
+        slot.classList.add('just-stamped');
+        setTimeout(() => slot.classList.remove('just-stamped'), 700);
+    }
+
+    const count = STAMPS.filter(s => s.unlocked).length;
+    showToast('🎉 ' + STAMPS[idx].name + ' — 章戳已蓋！（' + count + '/6）');
+
+    if (count === 6) {
+        setTimeout(() => showToast('🏆 集章完成！極旅騎士徽章已解鎖！'), 1200);
+    }
+}
+
+function updateStampUI() {
+    const count = STAMPS.filter(s => s.unlocked).length;
+
+    // 更新進度文字
+    const badge = document.getElementById('stamp-count-badge');
+    if (badge) badge.textContent = count + ' / 6 完成';
+
+    // 更新首頁環形圖
+    updateHomeRing(count);
+
+    // 徽章解鎖狀態
+    const badgeRow  = document.getElementById('badge-row');
+    const badgeLock = document.getElementById('badge-lock');
+    if (count === 6) {
+        badgeRow.classList.remove('locked');
+        badgeRow.classList.add('unlocked');
+        if (badgeLock) badgeLock.textContent = '🏆';
+    }
+}
+
+function updateHomeRing(count) {
+    const c = (count !== undefined)
+        ? count
+        : STAMPS.filter(s => s.unlocked).length;
+
+    // r=37 → 周長 = 2π×37 ≈ 232.48
+    const circ   = 2 * Math.PI * 37;
+    const offset = circ * (1 - c / 6);
+
+    const ring = document.getElementById('home-ring');
+    const num  = document.getElementById('home-stamp-count');
+
+    if (ring) {
+        ring.style.strokeDasharray  = circ.toFixed(2);
+        ring.style.strokeDashoffset = offset.toFixed(2);
+    }
+    if (num) num.textContent = c;
+
+    // 更新故事書 footer meta
+    const storeMeta = document.getElementById('story-footer-meta');
+    if (storeMeta) storeMeta.textContent = '248 km · ' + c + '/6 章';
+}
+
+/* ════════════════════════
+   清單系統
+════════════════════════ */
+function renderItemList() {
+    const wrap = document.getElementById('item-list-wrap');
+    wrap.innerHTML = '';
+
+    ITEMS.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.id = 'item-row-' + idx;
+        row.className = 'item-row' + (item.checked && item.fixed ? ' checked-row' : '');
+
+        const numStr = String(idx + 1).padStart(2, '0');
+
+        if (item.fixed) {
+            // 預設項目：可勾選
+            row.innerHTML = `
+                <div class="item-num">${numStr}</div>
+                <div class="item-content">
+                    <div class="item-name">${item.name}</div>
+                    ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
+                </div>
+                <div class="item-cb ${item.checked ? 'checked' : ''}"
+                     id="item-cb-${idx}"
+                     onclick="toggleItem(${idx})">
+                    ${item.checked ? '✓' : ''}
+                </div>
+            `;
+        } else {
+            // 空白項目：可輸入
+            row.innerHTML = `
+                <div class="item-num">${numStr}</div>
+                <div class="item-content">
+                    <input class="item-input"
+                           id="item-input-${idx}"
+                           placeholder="自訂第 ${idx + 1} 件…"
+                           value="${item.name}"
+                           oninput="onItemInput(${idx}, this.value)">
+                </div>
+                <div class="item-cb ${item.checked ? 'checked' : ''}"
+                     id="item-cb-${idx}"
+                     onclick="toggleItem(${idx})">
+                    ${item.checked ? '✓' : ''}
+                </div>
+            `;
+        }
+
+        wrap.appendChild(row);
+    });
+
+    refreshCounter();
+}
+
+function toggleItem(idx) {
+    ITEMS[idx].checked = !ITEMS[idx].checked;
+    const row = document.getElementById('item-row-' + idx);
+    const cb  = document.getElementById('item-cb-' + idx);
+    if (!row || !cb) return;
+
+    if (ITEMS[idx].checked) {
+        cb.classList.add('checked');
+        cb.textContent = '✓';
+        if (ITEMS[idx].fixed) row.classList.add('checked-row');
+    } else {
+        cb.classList.remove('checked');
+        cb.textContent = '';
+        if (ITEMS[idx].fixed) row.classList.remove('checked-row');
+    }
+
+    refreshCounter();
+}
+
+function onItemInput(idx, val) {
+    const trimmed = val.trim();
+    ITEMS[idx].name = trimmed;
+    ITEMS[idx].checked = trimmed.length > 0;
+
+    const cb = document.getElementById('item-cb-' + idx);
+    if (cb) {
+        if (ITEMS[idx].checked) { cb.classList.add('checked'); cb.textContent = '✓'; }
+        else                    { cb.classList.remove('checked'); cb.textContent = ''; }
+    }
+
+    refreshCounter();
+}
+
+function refreshCounter() {
+    const count = ITEMS.filter(i => i.checked).length;
+    const pill  = document.getElementById('counter-pill');
+    if (!pill) return;
+
+    pill.textContent = count + ' / 10';
+    // 全部完成時變色
+    if (count === 10) {
+        pill.classList.add('complete');
+        if (count === 10 && !pill.dataset.toasted) {
+            pill.dataset.toasted = '1';
+            showToast('✅ 十件行囊備齊，出發！');
+        }
+    } else {
+        pill.classList.remove('complete');
+        delete pill.dataset.toasted;
+    }
+}
+
+/* ════════════════════════
+   靜觀計時器
+════════════════════════ */
+function toggleTimer() {
+    timerRunning ? pauseTimer() : startTimer();
+}
+
+function startTimer() {
+    timerRunning = true;
+    const btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '暫停';
+
+    timerInterval = setInterval(() => {
+        if (timerSec <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            if (btn) btn.textContent = '再來一次';
+            showToast('✨ 靜觀完成！感謝當下的你。');
+            return;
+        }
+        timerSec--;
+        renderTimerDisplay();
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    const btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '繼續';
+}
+
+function resetTimer() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSec = TIMER_TOTAL;
+    renderTimerDisplay();
+    const btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '開始靜觀';
+}
+
+function leaveTimer() {
+    // 離開但保留計時進度（不重置）
+    closeModal('modal-timer');
+}
+
+function renderTimerDisplay() {
+    const mins    = String(Math.floor(timerSec / 60)).padStart(2, '0');
+    const secs    = String(timerSec % 60).padStart(2, '0');
+    const display = document.getElementById('timer-display');
+    if (display) display.textContent = mins + ':' + secs;
+
+    // 更新環形進度：offset = CIRC × (1 - 剩餘比例)
+    const ring    = document.getElementById('timer-ring-fill');
+    const progress = timerSec / TIMER_TOTAL;
+    const offset   = TIMER_CIRC * (1 - progress);
+    if (ring) {
+        ring.style.strokeDasharray  = TIMER_CIRC;
+        ring.style.strokeDashoffset = offset.toFixed(2);
+    }
+}
+
+/* ════════════════════════
+   故事書生成
+════════════════════════ */
+function generateStory() {
+    const day2  = (document.getElementById('day2-textarea')?.value.trim()) || '';
+    const count = STAMPS.filter(s => s.unlocked).length;
+
+    const body = `
+<strong>Day 1 · 彰化出發</strong><br>
+行李終於輕了。踩上踏板的那一刻，感覺比前幾次都要自由——也許是因為少了那個從沒打開的包包。壽卡的風很涼，我在山頂放下了某些東西。<br><br>
+<strong>Day 2 · 靜觀新蘭</strong><br>
+${day2 ? day2.replace(/\n/g, '<br>') : '（尚未記錄，請於旅記頁面填寫）'}<br><br>
+<strong>任務章記錄</strong><br>
+${STAMPS.filter(s => s.unlocked).map(s => '✓ ' + s.name).join('　')}
+    `.trim();
+
+    document.getElementById('story-body-text').innerHTML = body;
+    document.getElementById('story-footer-meta').textContent = '248 km · ' + count + '/6 章';
+    openModal('modal-story');
+}
+
+function shareStory() {
+    closeModal('modal-story');
+    showToast('📤 已複製分享連結！');
+}
+
+/* ════════════════════════
+   SOS 模擬通話（演示模式）
+   — 使用 div onclick 取代 a[href=tel:]
+   — 絕不觸發系統撥號，僅模擬通話畫面
+════════════════════════ */
+let callSimTimer = null; // 計時器：延遲「接通」狀態
+
+/**
+ * simulateCall(number, name, icon)
+ * 關閉 SOS 選單 → 填入通話資料 → 開啟模擬通話畫面
+ * 2.5 秒後自動從「撥打中…」切換為「通話已接通（演示）」
+ */
+function simulateCall(number, name, icon) {
+    // 1. 關閉 SOS 選單
+    closeModal('modal-sos');
+
+    // 2. 填入本次通話的服務資訊
+    const iconEl   = document.getElementById('call-sim-icon-wrap');
+    const nameEl   = document.getElementById('call-sim-name');
+    const numEl    = document.getElementById('call-sim-number');
+    const statusEl = document.getElementById('call-sim-status');
+
+    if (iconEl)   iconEl.textContent   = icon;
+    if (nameEl)   nameEl.textContent   = name;
+    if (numEl)    numEl.textContent    = number;
+    if (statusEl) {
+        statusEl.textContent = '撥打中…';
+        statusEl.classList.remove('connected');
+    }
+
+    // 3. 打開模擬通話 Modal
+    openModal('modal-call-sim');
+
+    // 4. 2.5 秒後模擬「接通」狀態（純視覺，不發出真實通話）
+    clearTimeout(callSimTimer);
+    callSimTimer = setTimeout(() => {
+        const s = document.getElementById('call-sim-status');
+        if (s) {
+            s.textContent = '通話已接通（演示）';
+            s.classList.add('connected');
+        }
+    }, 2500);
+}
+
+/**
+ * hangupCall()
+ * 清除計時器 → 關閉模擬通話 → 重置狀態 → 顯示提示
+ */
+function hangupCall() {
+    clearTimeout(callSimTimer);
+    closeModal('modal-call-sim');
+
+    // 重置狀態，下次開啟時從「撥打中…」開始
+    const statusEl = document.getElementById('call-sim-status');
+    if (statusEl) {
+        statusEl.textContent = '撥打中…';
+        statusEl.classList.remove('connected');
+    }
+
+    showToast('📵 演示結束 — 實際情況將接通真人服務');
+}
+
+/* ════════════════════════
+   QR Code 裝飾圖案
+════════════════════════ */
+function renderQR() {
+    const vis = document.getElementById('qr-visual');
+    if (!vis) return;
+    vis.innerHTML = '';
+
+    // 7×7 裝飾性 QR 圖案（模擬，非可掃描）
+    const pat = [
+        1,1,1,0,1,1,1,
+        1,0,1,0,1,0,1,
+        1,1,1,0,1,1,1,
+        0,0,0,0,0,0,0,
+        1,1,1,0,0,1,0,
+        0,1,0,0,1,0,1,
+        1,0,1,0,1,1,1
+    ];
+
+    pat.forEach(px => {
+        const cell = document.createElement('div');
+        cell.className = 'qr-px';
+        cell.style.background = px ? 'var(--ink)' : 'transparent';
+        vis.appendChild(cell);
+    });
+}
+
+/* ════════════════════════
+   初始化
+════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+    renderStamps();
+    renderItemList();
+    renderQR();
+    renderTimerDisplay();
+    updateHomeRing();
+});
+</script>
+</body>
+</html>
